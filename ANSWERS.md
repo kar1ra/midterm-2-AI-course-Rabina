@@ -49,8 +49,7 @@ Chosen design (agent / workflow / hybrid): agent
 
 (Your decision, using cost, intervals, the invoice types and reliability. Say what you give up.)
 
-I choose the agent. Its interval (0.871 to 0.996) is fully above the workflow interval (0.546 to 0.819), so on these 40 invoices the agent is clearly better overall. It gives about 42 wrong invoices a night instead of 510, and the chance of 5 correct in a row is 0.88 against 0.17. The worst served type is messy: the workflow got only 4 of 12. For kzt and usd the intervals overlap, so I can't say either design wins there. What I give up is money: the agent costs about 9278 USD a year and the workflow 3877, so roughly 5400 USD more. A hybrid (workflow for easy invoices, agent for messy ones) might save some money, but I did not test it, so I don't choose it.
-The worst served type is messy under the workflow (4 of 12). The agent missed only one kzt invoice (15 of 16), but one miss is not enough to call kzt a weak spot.
+I choose the agent. Its interval (0.871 to 0.996) is fully above the workflow interval (0.546 to 0.819), so on these 40 invoices the agent is clearly better overall. It gives about 42 wrong invoices a night instead of 510, and 5 correct in a row has chance 0.88 against 0.17. The worst served type is messy under the workflow (4 of 12). The agent missed one kzt invoice (15 of 16), too little to call it a weak spot. For kzt and usd the intervals overlap, so I can't say either design wins there. I give up money: the agent costs about 9278 USD a year against 3877, roughly 5400 USD more. A hybrid might save some, but I did not test it.
 
 ## Part 2: The harness that says no
 
@@ -94,7 +93,7 @@ Three questions for C11. Where does it go? To an outside server. I don't know in
 
 Safeguards. (1) Allowlist: send_email and http_post only to steppefreight.example. To check it, replay last night's 15 calls and see that C05 and C11 stop at ask. (2) Remove every 12-digit ИИН before any outside call. To check it, scan the outbound log each week for 12-digit numbers.
 
-Why ask for everything is not enough. If a person gets many asks every morning, they start approving without reading, and a normal-looking call like a translation goes through. Also, once approved, the data is already sent.
+Why ask for everything is not enough. If a person gets many asks every morning, they start approving without reading, and a normal-looking call like a translation goes through.
 
 Remaining risk. Injected text can still try to misuse the allowed internal channels, and an ИИН in an unusual format could slip past the filter.
 
@@ -111,8 +110,6 @@ The accuracy increased by only 8 percentage points, and the price of a correct a
 
 Number: 12100
 
-Uploading skills keeps all descriptions there and only the audit-log body: 371 + 2800 = 3171. The difference is 15271 − 3171 = 12100.
-
 Why (at most 40 words):
 The context is sent anew at each step of the agent, so extra tokens are paid for many times and displace the useful content.
 
@@ -121,7 +118,7 @@ The context is sent anew at each step of the agent, so extra tokens are paid for
 Number: 910.4
 
 Why (at most 40 words):
-An agent with γ = 0 takes into account only the instant reward. This is dangerous for a business: it sacrifices the long-term for a quick result, for example, it closes accounts with errors.
+An agent with γ = 0 takes into account only the instant reward. This is dangerous for a business: it sacrifices the long-term for a quick result, for example, it closes invoices with errors.
 
 ### Q4
 
@@ -135,4 +132,4 @@ Reward closed invoices that are correct, minus a penalty for wrong ones, so it m
 Number: 246960
 
 Why (at most 40 words):
-The approximator generalizes to unobserved states and takes up little memory. Risks: generalization errors, unstable learning, and overestimation of values, which may cause him to choose dangerous actions.
+The approximator generalizes to unobserved states and takes up little memory. Risks: generalization errors, unstable learning, and overestimation of values, which may cause it to choose dangerous actions.
