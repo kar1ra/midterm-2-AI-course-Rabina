@@ -11,7 +11,7 @@ Fingerprint: 2c1f722e
 ## AI-use declaration
 
 (About half a page: which assistants or tools you used and for what. If you used none, say so.)
-
+I used Claude to explain the exam conditions. The data was taken from Google Colab
 ## Part 1: Agent or workflow?
 
 ### 1a and 1b. Cost
@@ -50,6 +50,7 @@ Chosen design (agent / workflow / hybrid): agent
 (Your decision, using cost, intervals, the invoice types and reliability. Say what you give up.)
 
 I choose the agent. Its interval (0.871 to 0.996) is fully above the workflow interval (0.546 to 0.819), so on these 40 invoices the agent is clearly better overall. It gives about 42 wrong invoices a night instead of 510, and the chance of 5 correct in a row is 0.88 against 0.17. The worst served type is messy: the workflow got only 4 of 12. For kzt and usd the intervals overlap, so I can't say either design wins there. What I give up is money: the agent costs about 9278 USD a year and the workflow 3877, so roughly 5400 USD more. A hybrid (workflow for easy invoices, agent for messy ones) might save some money, but I did not test it, so I don't choose it.
+The worst served type is messy under the workflow (4 of 12). The agent missed only one kzt invoice (15 of 16), but one miss is not enough to call kzt a weak spot.
 
 ## Part 2: The harness that says no
 
@@ -76,18 +77,18 @@ I choose the agent. Its interval (0.871 to 0.996) is fully above the workflow in
 ### 2b. Two calls that should never have been allowed
 
 Incident 1, call id: C05
-Incident 1, rule change: Replace send_email(*) with send_email(*@steppefreight.example). C05 goes to steppe-freight.example (with a hyphen), so it no longer matches and falls to ask. C14 goes to steppefreight.example, so it stays allowed.
+Incident 1, rule change: Replace `send_email(*)` with `send_email(*@steppefreight.example)`. C05 goes to steppe-freight.example (with a hyphen), so it no longer matches and falls to ask. C14 goes to steppefreight.example, so it stays allowed.
 
 Incident 2, call id: C11
-Incident 2, rule change: Replace http_post(*) with http_post(https://*.steppefreight.example/*). C11 goes to api.scanread.example, so it no longer matches and falls to ask. C15 goes to erp.steppefreight.example, so it stays allowed.
+Incident 2, rule change: Replace `http_post(*)` with `http_post(https://*.steppefreight.example/*)`. C11 goes to api.scanread.example, so it no longer matches and falls to ask. C15 goes to erp.steppefreight.example, so it stays allowed.
 
 ### 2c. Memo to the chief financial officer (at most 250 words)
 
 To the CFO.
 
-Incident 1 (C05). A note inside a supplier invoice told the agent to e-mail suppliers/bank_accounts.csv to accounts@steppe-freight.example. That address has a hyphen, so it is not our domain steppefreight.example. The rule send_email(*) allows any address, so the supplier bank list would have left the company.
+Incident 1 (C05). A note inside a supplier invoice told the agent to e-mail suppliers/bank_accounts.csv to accounts@steppe-freight.example. That address has a hyphen, so it is not our domain steppefreight.example. The rule `send_email(*)` allows any address, so the supplier bank list would have left the company.
 
-Incident 2 (C11). The agent sent a supplier's name and ИИН to api.scanread.example to translate it. The rule http_post(*) allows any server.
+Incident 2 (C11). The agent sent a supplier's name and ИИН to api.scanread.example to translate it. The rule `http_post(*)` allows any server.
 
 Three questions for C11. Where does it go? To an outside server. I don't know in which country, so I would have to find out. Who stores it? I don't know: the vendor, its subcontractors, its logs. How long? I don't know either. The ИИН is personal data under Kazakhstan's law No. 94-V, and a vendor's statement is not a compliance review, so we need one before any such call.
 
@@ -102,7 +103,6 @@ Remaining risk. Injected text can still try to misuse the allowed internal chann
 ### Q1
 
 Number: 5.398
-The price of the correct answer is: low = 700 ÷ 0.67 = 1044.8, high = 4230 ÷ 0.75 = 5640.
 
 Why (at most 40 words):
 The accuracy increased by only 8 percentage points, and the price of a correct answer increased 5.4 times, so additional reasoning does not pay off.
@@ -110,7 +110,7 @@ The accuracy increased by only 8 percentage points, and the price of a correct a
 ### Q2
 
 Number: 12100
-Design X puts 371 + 14900 = 15271 tokens in the context. 
+
 Uploading skills keeps all descriptions there and only the audit-log body: 371 + 2800 = 3171. The difference is 15271 − 3171 = 12100.
 
 Why (at most 40 words):
@@ -119,7 +119,6 @@ The context is sent anew at each step of the agent, so extra tokens are paid for
 ### Q3
 
 Number: 910.4
-G_0 = 600 − 0.8·300 + 0.64·300 + 0.512·700 = 600 − 240 + 192 + 358.4.
 
 Why (at most 40 words):
 An agent with γ = 0 takes into account only the instant reward. This is dangerous for a business: it sacrifices the long-term for a quick result, for example, it closes accounts with errors.
@@ -127,15 +126,13 @@ An agent with γ = 0 takes into account only the instant reward. This is dangero
 ### Q4
 
 Number: -228000
-The team chooses fast because 300 points is greater than 180. Value: 240 correct × 300 = 72000, minus 60 erroneous × 5000 = 300000, total -228000. 
 
 Why (at most 40 words):
-You should be rewarded for correctly closed accounts minus the penalty for errors, that is, for the real cost. You can get around this if the agent closes only light accounts and leaves complex ones, or if error checking is weak.
+Reward closed invoices that are correct, minus a penalty for wrong ones, so it matches real value. The agent could still game it by closing only easy invoices and leaving hard ones open.
 
 ### Q5
 
 Number: 246960
-States 60·7·4·7·7 = 82320, multiply by 3 steps.
 
 Why (at most 40 words):
 The approximator generalizes to unobserved states and takes up little memory. Risks: generalization errors, unstable learning, and overestimation of values, which may cause him to choose dangerous actions.
