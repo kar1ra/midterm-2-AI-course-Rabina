@@ -101,25 +101,41 @@ Remaining risk. Injected text can still try to misuse the allowed internal chann
 
 ### Q1
 
-Number:
+Number: 5.398
+The price of the correct answer is: low = 700 ÷ 0.67 = 1044.8, high = 4230 ÷ 0.75 = 5640.
+
 Why (at most 40 words):
+The accuracy increased by only 8 percentage points, and the price of a correct answer increased 5.4 times, so additional reasoning does not pay off.
 
 ### Q2
 
-Number:
+Number: 12100
+Design X puts 371 + 14900 = 15271 tokens in the context. 
+Uploading skills keeps all descriptions there and only the audit-log body: 371 + 2800 = 3171. The difference is 15271 − 3171 = 12100.
+
 Why (at most 40 words):
+The context is sent anew at each step of the agent, so extra tokens are paid for many times and displace the useful content.
 
 ### Q3
 
-Number:
+Number: 910.4
+G_0 = 600 − 0.8·300 + 0.64·300 + 0.512·700 = 600 − 240 + 192 + 358.4.
+
 Why (at most 40 words):
+An agent with γ = 0 takes into account only the instant reward. This is dangerous for a business: it sacrifices the long-term for a quick result, for example, it closes accounts with errors.
 
 ### Q4
 
-Number:
+Number: -228000
+The team chooses fast because 300 points is greater than 180. Value: 240 correct × 300 = 72000, minus 60 erroneous × 5000 = 300000, total -228000. 
+
 Why (at most 40 words):
+You should be rewarded for correctly closed accounts minus the penalty for errors, that is, for the real cost. You can get around this if the agent closes only light accounts and leaves complex ones, or if error checking is weak.
 
 ### Q5
 
-Number:
+Number: 246960
+States 60·7·4·7·7 = 82320, multiply by 3 steps.
+
 Why (at most 40 words):
+The approximator generalizes to unobserved states and takes up little memory. Risks: generalization errors, unstable learning, and overestimation of values, which may cause him to choose dangerous actions.
