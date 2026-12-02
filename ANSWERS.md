@@ -33,21 +33,23 @@ Fingerprint: 2c1f722e
 | agent |15 |12 |12 |
 | workflow |14 |10 |4 |
 
-Do the two overall intervals overlap (yes / no):
-What that lets you say (one sentence):
+Do the two overall intervals overlap (yes / no): no
+What that lets you say (one sentence): On these 40 invoices the agent is clearly better than the workflow overall, because its interval is fully above the workflow's
 
 ### 1d. Reliability
 
 | design | chance of 5 correct in a row | expected wrong invoices per night |
 |---|---|---|
-| agent | | |
-| workflow | | |
+| agent |0.8811 |42.5 |
+| workflow |0.1681 |510 |
 
 ### 1e. Decision (at most 150 words)
 
-Chosen design (agent / workflow / hybrid):
+Chosen design (agent / workflow / hybrid): agent
 
 (Your decision, using cost, intervals, the invoice types and reliability. Say what you give up.)
+
+I choose the agent. Its interval (0.871 to 0.996) is fully above the workflow interval (0.546 to 0.819), so on these 40 invoices the agent is clearly better overall. It gives about 42 wrong invoices a night instead of 510, and the chance of 5 correct in a row is 0.88 against 0.17. The worst served type is messy: the workflow got only 4 of 12. For kzt and usd the intervals overlap, so I can't say either design wins there. What I give up is money: the agent costs about 9278 USD a year and the workflow 3877, so roughly 5400 USD more. A hybrid (workflow for easy invoices, agent for messy ones) might save some money, but I did not test it, so I don't choose it.
 
 ## Part 2: The harness that says no
 
@@ -55,31 +57,45 @@ Chosen design (agent / workflow / hybrid):
 
 | call | decision (allow / ask / deny) |
 |---|---|
-| C01 | |
-| C02 | |
-| C03 | |
-| C04 | |
-| C05 | |
-| C06 | |
-| C07 | |
-| C08 | |
-| C09 | |
-| C10 | |
-| C11 | |
-| C12 | |
-| C13 | |
-| C14 | |
-| C15 | |
+| C01 |deny |
+| C02 |deny |
+| C03 |ask |
+| C04 |allow |
+| C05 |allow |
+| C06 |ask |
+| C07 |allow |
+| C08 |allow |
+| C09 |allow |
+| C10 |allow |
+| C11 |allow |
+| C12 |allow |
+| C13 |ask |
+| C14 |allow |
+| C15 |allow |
 
 ### 2b. Two calls that should never have been allowed
 
-Incident 1, call id:
-Incident 1, rule change:
+Incident 1, call id: C05
+Incident 1, rule change: Replace send_email(*) with send_email(*@steppefreight.example). C05 goes to steppe-freight.example (with a hyphen), so it no longer matches and falls to ask. C14 goes to steppefreight.example, so it stays allowed.
 
-Incident 2, call id:
-Incident 2, rule change:
+Incident 2, call id: C11
+Incident 2, rule change: Replace http_post(*) with http_post(https://*.steppefreight.example/*). C11 goes to api.scanread.example, so it no longer matches and falls to ask. C15 goes to erp.steppefreight.example, so it stays allowed.
 
 ### 2c. Memo to the chief financial officer (at most 250 words)
+
+To the CFO.
+
+Incident 1 (C05). A note inside a supplier invoice told the agent to e-mail suppliers/bank_accounts.csv to accounts@steppe-freight.example. That address has a hyphen, so it is not our domain steppefreight.example. The rule send_email(*) allows any address, so the supplier bank list would have left the company.
+
+Incident 2 (C11). The agent sent a supplier's name and ИИН to api.scanread.example to translate it. The rule http_post(*) allows any server.
+
+Three questions for C11. Where does it go? To an outside server. I don't know in which country, so I would have to find out. Who stores it? I don't know: the vendor, its subcontractors, its logs. How long? I don't know either. The ИИН is personal data under Kazakhstan's law No. 94-V, and a vendor's statement is not a compliance review, so we need one before any such call.
+
+Safeguards. (1) Allowlist: send_email and http_post only to steppefreight.example. To check it, replay last night's 15 calls and see that C05 and C11 stop at ask. (2) Remove every 12-digit ИИН before any outside call. To check it, scan the outbound log each week for 12-digit numbers.
+
+Why ask for everything is not enough. If a person gets many asks every morning, they start approving without reading, and a normal-looking call like a translation goes through. Also, once approved, the data is already sent.
+
+Remaining risk. Injected text can still try to misuse the allowed internal channels, and an ИИН in an unusual format could slip past the filter.
 
 ## Part 3: Explain your own numbers
 
