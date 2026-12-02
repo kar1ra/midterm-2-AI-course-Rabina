@@ -1,8 +1,8 @@
 # Midterm 2: answers
 
-GitHub username:
-Session code:
-Fingerprint:
+GitHub username: kar1ra
+Session code: PEPPER-36
+Fingerprint: 2c1f722e
 
 > Fill in the three lines above from `my_data/DATA.md`. Do not rename headings or table columns: a script reads the numbers.
 > Write only in the empty cells and lines. Rates as 0.85 or 85 %. Numbers without thousands separators, with a
@@ -18,20 +18,20 @@ Fingerprint:
 
 | design | uncached input tokens | cached tokens | output tokens | cost of one invoice | cost per night | cost per year |
 |---|---|---|---|---|---|---|
-| agent | | | | | | |
-| workflow | | | | | | |
+| agent |4927 |23256 |1540 |0.0149526 |25.41942 |9278.09 |
+| workflow |2186 |3620 |740 |0.006248 |10.6216 |3876.88 |
 
 ### 1c. Success on the test invoices
 
 | design | correct (of 40) | success rate | lower | upper |
 |---|---|---|---|---|
-| agent | | | | |
-| workflow | | | | |
+| agent |39 |0.975 |0.8712 |0.9956 |
+| workflow |28 |0.700 |0.5457 |0.8193 |
 
 | design | kzt (of 16) | usd (of 12) | messy (of 12) |
 |---|---|---|---|
-| agent | | | |
-| workflow | | | |
+| agent |15 |12 |12 |
+| workflow |14 |10 |4 |
 
 Do the two overall intervals overlap (yes / no):
 What that lets you say (one sentence):
